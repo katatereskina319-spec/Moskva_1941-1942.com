@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Москва 1941-1942: тыл и повседневная жизнь</title>
+  <meta name="description" content="Информационно-образовательный портал с элементами интерактивного музея и цифрового архива: повседневная жизнь и тыл Москвы в 1941-1942 гг. Конкурс «Страницы народного подвига. Битва за Москву».">
+  <meta name="theme-color" content="#14171b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314171b'/%3E%3Cpolygon points='32,8 38,26 57,26 42,37 48,56 32,44 16,56 22,37 7,26 26,26' fill='%23b8322a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=PT+Sans:wght@400;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<header class="site-header" id="top">
+  <a class="brand" href="#home" aria-label="На главную">
+    <svg class="brand-star" viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,6 39,25 58,25 43,37 49,57 32,45 15,57 21,37 6,25 25,25"/></svg>
+    <span class="brand-text">Москва<small>1941-1942</small></span>
+  </a>
+  <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+    <span class="nav-toggle-bars" aria-hidden="true"></span><span>Меню</span>
+  </button>
+  <nav id="site-nav" class="site-nav" aria-label="Основная навигация">
+    <ul>
+      <li><a href="#home" data-route="home">Главная</a></li>
+      <li><a href="#chronology" data-route="chronology">Хронология</a></li>
+      <li><a href="#life" data-route="life">Быт москвичей</a></li>
+      <li><a href="#industry" data-route="industry">Тыл и производство</a></li>
+      <li><a href="#shelter" data-route="shelter">Метро и ПВО</a></li>
+      <li><a href="#people" data-route="people">Люди</a></li>
+      <li><a href="#archive" data-route="archive">Архив</a></li>
+      <li><a href="#quiz" data-route="quiz">Викторина</a></li>
+    </ul>
+  </nav>
+  <button class="sound-btn" id="sound-btn" aria-pressed="false" title="Включить или выключить военную музыку">
+    <span class="sound-ico" aria-hidden="true">♪</span><span id="sound-label">Музыка: выкл</span>
+  </button>
+</header>
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+<main id="main" tabindex="-1">
+
+<!-- ================= ГЛАВНАЯ ================= -->
+<section class="view" id="view-home" data-title="Главная">
+  <div class="hero">
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <p class="eyebrow">К 85-летию контрнаступления под Москвой</p>
+      <h1>Повседневная жизнь и тыл Москвы <span>в 1941-1942 гг.</span></h1>
+      <p class="lead">Как жили люди Москвы: карточки и светомаскировка, метро-убежище, заводы, которые выпускали оружие, пока фронт был совсем рядом.</p>
+      <div class="hero-actions">
+        <a class="btn btn-red" href="#chronology">Открыть хронологию</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <ul class="counters" aria-label="Ключевые цифры">
+      <li><b data-count="202">0</b><span>дня длилась Битва за Москву<br><small>30.09.1941-20.04.1942</small></span></li>
+      <li><b data-count="12">0</b><span>дивизий народного ополчения создала Москва</span></li>
+      <li><b data-count="250" data-prefix="до ">0</b><span>тысяч москвичей строили рубежи обороны</span></li>
+      <li><b data-count="500" data-prefix="≈ ">0</b><span>предприятий вывезли из Москвы и области</span></li>
+    </ul>
+
+    <h2 class="sec-title">Путеводитель по порталу</h2>
+    <div class="tiles" id="tiles"></div>
+
+    
+  </div>
+</section>
+
+<!-- ================= ХРОНОЛОГИЯ ================= -->
+<section class="view" id="view-chronology" data-title="Хронология" hidden>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Раздел 1</p>
+      <h1>Хронология: июнь 1941 - апрель 1942</h1>
+      <p class="lead">От первых дней войны до завершения Битвы за Москву: события обороны и повседневной жизни тыла. Выберите тему, чтобы отфильтровать события.</p>
+    </header>
+    <div class="chips" id="timeline-filters" role="group" aria-label="Фильтр событий"></div>
+    <ol class="timeline" id="timeline"></ol>
+  </div>
+</section>
+
+
+<!-- ================= БЫТ ================= -->
+<section class="view" id="view-life" data-title="Быт москвичей" hidden>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Раздел 3</p>
+      <h1>Быт и повседневная жизнь москвичей</h1>
+      <p class="lead">Осень и зима 1941 года: затемнённые окна, очереди, карточки, холодные квартиры, но при этом работа, учёба и забота друг о друге.</p>
+    </header>
+
+    <div id="life-speak">
+    <div class="two-col">
+      <article class="card">
+        <h2>Светомаскировка и тревога</h2>
+        <p>С первых дней войны в Москве действовал режим затемнения: уличное освещение выключили, окна заклеивали бумажными полосами крест-накрест и завешивали плотными шторами. В домах дежурили жильцы, на крышах и чердаках стояли ящики с песком и вода для тушения зажигательных бомб, во дворах рыли «щели» - простейшие укрытия.</p>
+        <p>При сигнале воздушной тревоги люди уходили в бомбоубежища и станции метро, а предприятия и школы переходили на особый режим.</p>
+      </article>
+      <article class="card" id="game-card">
+        <h2>Игра «Затемни окна»</h2>
+        <p>Включился сигнал тревоги: скорее погасите свет в окнах дома, пока не прилетели бомбардировщики. Нажимайте на светлые окна.</p>
+        <div class="game-bar"><span>Осталось: <b id="game-time">20</b> с</span><span>Затемнено: <b id="game-score">0</b>/<b id="game-total">24</b></span><button class="btn btn-red btn-sm" id="game-start">Начать</button></div>
+        <div class="game-house" id="game-house" aria-label="Дом с окнами"></div>
+        <p class="game-msg" id="game-msg" aria-live="polite"></p>
+      </article>
+    </div>
+
+    <article class="card">
+      <h2>Карточная система</h2>
+      <p>С 18 июля 1941 г. в Москве ввели карточки на хлеб и другие основные продукты. Выберите категорию и посмотрите, сколько хлеба положено в день.</p>
+      <div class="ration">
+        <div class="ration-ctl" role="radiogroup" aria-label="Категория"></div>
+        <div class="ration-out">
+          <div class="loaf" aria-hidden="true"><div class="loaf-fill" id="loaf-fill"></div></div>
+          <p><b id="ration-g">800</b> г хлеба в день<br><small id="ration-note"></small></p>
+        </div>
+      </div>
+      <h3>Вырежьте талоны</h3>
+      <p class="muted">Нажимайте на талоны хлебной карточки: они «погашаются» как при отоваривании.</p>
+      <div class="coupons" id="coupons"></div>
+    </article>
+
+    <div class="grid-3">
+      <article class="card">
+        <h3>Радио - голос Москвы</h3>
+        <p>В конце июня 1941 г. население сдало радиоприёмники. Зато в каждом доме остались проводные радиоточки - чёрные «тарелки», которые не выключали ни днём ни ночью. По ним передавали сводки Совинформбюро, сигналы воздушной тревоги и отбоя.</p>
+      </article>
+      <article class="card">
+        <h3>Дом и зима</h3>
+        <p>Осенью и зимой 1941 г. не хватало топлива и электроэнергии. В комнатах ставили маленькие железные печки-«буржуйки», на улицах стояли сильные морозы, а добираться до работы нередко приходилось пешком. Тем не менее трамваи, троллейбусы и метро продолжали работать.</p>
+      </article>
+      <article class="card">
+        <h3>Дети и школа</h3>
+        <p>Многие дети были вывезены из города, оставшиеся ребята помогали взрослым: дежурили на крышах, собирали металлолом, помогали в госпиталях, писали письма за раненых. Подростки приходили на заводы, заменяя ушедших на фронт.</p>
+      </article>
+      <article class="card">
+        <h3>Огороды весной 1942 г.</h3>
+        <p>Чтобы улучшить питание, москвичи копали огороды в скверах, на пустырях и во дворах. Это стало массовым явлением: вчерашние газоны превращались в грядки.</p>
+      </article>
+      <article class="card">
+        <h3>Донорство и помощь</h3>
+        <p>Москвичи сдавали кровь для раненых, собирали тёплые вещи для фронта, шили бельё, вязали носки и варежки, посылали на фронт письма и подарки.</p>
+      </article>
+      <article class="card">
+        <h3>Порядок в городе</h3>
+        <p>С 20 октября 1941 г. действовало осадное положение. Работали комендантские патрули, милиция и истребительные батальоны, был введён комендантский час.</p>
+      </article>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ТЫЛ И ПРОИЗВОДСТВО ================= -->
+<section class="view" id="view-industry" data-title="Тыл и производство" hidden>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Раздел 4</p>
+      <h1>Тыл и производство: заводы, эвакуация, госпитали</h1>
+      <p class="lead">Москва одновременно была тылом и прифронтовым городом: здесь выпускали оружие, ремонтировали технику, принимали раненых и отправляли на восток людей и станки.</p>
+    </header>
+
+    <h2 class="sec-title">Предприятия</h2>
+    <div class="grid-3" id="enterprises"></div>
+
+    <h2 class="sec-title">Техника и вооружение</h2>
+    <p class="muted">Нажмите на карточку, чтобы увидеть характеристики.</p>
+    <div class="weapons" id="weapons"></div>
+
+    <h2 class="sec-title">Эвакуация</h2>
+    <div class="two-col">
+      <article class="card">
+        <p>Эвакуация началась ещё летом 1941 г. с вывоза детей, учреждений и культурных ценностей. Особенно массовой она стала в октябре-ноябре, когда враг подошёл к столице. Из Москвы и области вывезли около 500 предприятий, а вместе с ними рабочих и их семьи.</p>
+        <p>Часть театров, институтов и редакций переехала в Куйбышев, Свердловск, Омск, Саратов, Новосибирск, Алма-Ату и другие города. Заводы на новом месте начинали выпускать продукцию в рекордно короткие сроки.</p>
+      </article>
+      <article class="card card-accent">
+        <h3>Куда уходили эшелоны</h3>
+        <div class="bars" id="evac-bars"></div>
+      </article>
+    </div>
+
+    <h2 class="sec-title">Госпитали Москвы</h2>
+    <article class="card">
+      <p>Москва принимала тысячи раненых: госпитали развёртывали в больницах, а также в школах, институтах и других зданиях. Врачи и медсёстры работали сутками, а москвичи помогали им: дежурили у кроватей, читали вслух, писали письма, сдавали кровь. Столичные хирурги быстро осваивали фронтовой опыт, а многие больницы продолжали принимать и обычных пациентов.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ================= МЕТРО И ПВО ================= -->
+<section class="view" id="view-shelter" data-title="Метро и ПВО" hidden>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Раздел 5</p>
+      <h1>Метрополитен и противовоздушная оборона</h1>
+      <p class="lead">Подземка стала одновременно транспортной артерией, убежищем и даже залом для торжественного заседания.</p>
+    </header>
+
+    <div class="two-col">
+      <article class="card">
+        <h2>Метро в 1941 году</h2>
+        <ul class="ticks">
+          <li>Метро продолжало перевозить пассажиров и в самое трудное время; осенью 1941 г. станции служили бомбоубежищами.</li>
+          <li>В ночные часы люди приходили на станции с детьми, постелями и чайниками, дежурные обеспечивали порядок.</li>
+          <li>6 ноября 1941 г. на станции «Маяковская» состоялось торжественное заседание, посвящённое годовщине Октября.</li>
+          <li>На станции «Кировская» (ныне «Чистые пруды») в годы войны размещался служебный штаб.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2>ПВО столицы</h2>
+        <p>Москву защищала многослойная система ПВО: посты наблюдения, зенитные батареи, истребительная авиация (в том числе МиГ-3), прожекторы и аэростаты заграждения. Благодаря этому из сотен самолётов, участвовавших в первых налётах, к городу прорывались единицы.</p>
+        <figure class="photo-fig photo-pvo" id="pvo-photo"></figure>
+      </article>
+    </div>
+
+    <h2 class="sec-title">Кремль под маскировкой</h2>
+    <article class="card">
+      <p>Летом 1941 г. центр города стали маскировать: стены и крыши Кремля закрасили, чтобы с воздуха они не выделялись; звёзды закрыли чехлами; Мавзолей Ленина оформили как обычное здание. Нажмите на кнопку и сравните вид до и после маскировки (схематично).</p>
+      <button class="btn btn-red btn-sm" id="camo-btn" aria-pressed="false">Включить маскировку</button>
+      <svg class="camo" id="camo" viewBox="0 0 800 260" role="img" aria-label="Схема Кремля до и после маскировки"></svg>
+    </article>
+  </div>
+</section>
+
+<!-- ================= ЛЮДИ ================= -->
+<section class="view" id="view-people" data-title="Люди" hidden>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Раздел 7</p>
+      <h1>Герои и руководители обороны и тыла</h1>
+      <p class="lead">Командиры, руководители города и обычные москвичи: у каждого в этой истории своя роль. Нажмите на карточку, чтобы увидеть фото.</p>
+    </header>
+    <div class="people" id="people-list"></div>
+    <article class="card card-accent">
+      <h2>Расскажите о своём герое</h2>
+      <p>Найти информацию о родственнике-участнике событий можно в ресурсах «Подвиг народа», «Память народа» и «ОБД Мемориал».</p>
+    </article>
+  </div>
+</section>
+
+<!-- ================= АРХИВ ================= -->
+<section class="view" id="view-archive" data-title="Архив" hidden>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Раздел 8</p>
+      <h1>Цифровой архив и источники</h1>
+      <p class="lead">Документы, приказы и материалы прессы 1941 г. в кратком пересказе. Используйте поиск и фильтры.</p>
+    </header>
+    <div class="archive-tools">
+      <label class="search"><span class="sr-only">Поиск по архиву</span><input type="search" id="archive-search" placeholder="Поиск: карточки, метро, ополчение…"></label>
+      <div class="chips" id="archive-filters" role="group" aria-label="Тип материала"></div>
+    </div>
+    <div class="archive-grid" id="archive-grid"></div>
+    <p class="muted" id="archive-empty" hidden>Ничего не найдено. Измените запрос.</p>
+
+    <h2 class="sec-title" id="sources-title">Список источников</h2>
+    <ol class="sources" id="sources"></ol>
+  </div>
+</section>
+
+<!-- ================= ВИКТОРИНА ================= -->
+<section class="view" id="view-quiz" data-title="Викторина" hidden>
+  <div class="wrap narrow">
+    <header class="page-head">
+      <p class="eyebrow">Раздел 9</p>
+      <h1>Проверьте себя</h1>
+      <p class="lead">Одиннадцать вопросов по материалам портала. Выберите ответ и прочитайте пояснение.</p>
+    </header>
+    <div class="card" id="quiz-box"></div>
+  </div>
+</section>
+
+<!-- ================= О ПРОЕКТЕ ================= -->
+<section class="view" id="view-about" data-title="О проекте" hidden>
+  <div class="wrap narrow">
+    <header class="page-head">
+      <p class="eyebrow">Информация</p>
+      <h1>О проекте</h1>
+    </header>
+    <article class="card">
+      <dl class="about" id="about-list"></dl>
+      <h3>Технологии</h3>
+      <p>HTML5, CSS3 (адаптивная вёрстка, анимации), JavaScript (без сторонних библиотек), Canvas, SVG, Web Audio API, Web Speech API.</p>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<dialog id="modal" class="modal" aria-labelledby="modal-title">
+  <button class="modal-close" id="modal-close" aria-label="Закрыть">×</button>
+  <div id="modal-body"></div>
+</dialog>
+
+<button class="to-top" id="to-top" aria-label="Наверх">↑</button>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><b>Москва 1941-1942.</b> Конкурс «Страницы народного подвига. Битва за Москву», КИПФИН.</p>
+    <p><a href="#about">О проекте</a> · <a href="#archive">Источники</a> · <a href="#quiz">Викторина</a></p>
+    <p class="muted"><small id="foot-author"></small></p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
